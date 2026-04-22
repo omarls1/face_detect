@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Authentification Faciale</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>authentification app</h1>
+      <p class="subtitle">100% local: inscription et connexion se font uniquement dans votre navigateur.</p>
+
+      <section class="hero" aria-hidden="true">
+        <img src="assets/face-hero.svg" alt="" />
+      </section>
+
+      <section class="tabs">
+        <button id="showRegisterBtn" class="tab active" type="button">Inscription</button>
+        <button id="showLoginBtn" class="tab" type="button">Connexion</button>
+      </section>
+
+      <section id="registerSection" class="panel active">
+        <h2>Inscrire un utilisateur</h2>
+        <label for="nameInput">Nom</label>
+        <input id="nameInput" type="text" placeholder="ex. Sara Ahmed" />
+
+        <label for="emailInput">E-mail</label>
+        <input id="emailInput" type="email" placeholder="ex. sara@email.com" />
+
+        <div id="registerCameraFrame" class="camera-frame">
+          <video id="registerVideo" autoplay muted playsinline></video>
+          <div class="face-guide" aria-hidden="true"></div>
+        </div>
+
+        <div class="actions">
+          <button id="startRegisterCameraBtn" type="button">Demarrer la camera</button>
+          <button id="registerBtn" type="button">Capturer le visage et inscrire</button>
+        </div>
+
+        <p id="registerStatus" class="status">Pret pour l'inscription.</p>
+      </section>
+
+      <section id="loginSection" class="panel">
+        <h2>Connexion par visage</h2>
+
+        <div id="loginCameraFrame" class="camera-frame">
+          <video id="loginVideo" autoplay muted playsinline></video>
+          <div class="face-guide" aria-hidden="true"></div>
+        </div>
+
+        <div class="actions">
+          <button id="startLoginCameraBtn" type="button">Demarrer la camera</button>
+          <button id="loginBtn" type="button">Scanner le visage et se connecter</button>
+        </div>
+
+        <p id="loginStatus" class="status">Pret pour la connexion.</p>
+      </section>
+
+    </main>
+  </body>
+</html>
